@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard OKRs — Ecosistema de Resiliencia Integral · SURA</title>
+<style>
+/* ── RESET & VARIABLES ─────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue:       #1B3A6B;
+  --blue-mid:   #2a5298;
+  --blue-light: #d6e4f7;
+  --orange:     #E05A00;
+  --orange-lt:  #ff8c3a;
+  --orange-bg:  #fff3ea;
+  --green:      #1a7a4a;
+  --green-lt:   #e8f7ef;
+  --yellow:     #c49a00;
+  --yellow-lt:  #fdf6dc;
+  --red:        #c0392b;
+  --red-lt:     #fdecea;
+  --bg:         #f0f4fa;
+  --surface:    #ffffff;
+  --border:     #dde5f0;
+  --text:       #1a2a40;
+  --text-mid:   #4a5e7a;
+  --text-soft:  #8a9ab8;
+  --shadow:     0 2px 16px rgba(27,58,107,0.10);
+  --shadow-lg:  0 8px 40px rgba(27,58,107,0.15);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+/* ── TOPBAR ──────────────────────────────────────────────────────────────── */
+.topbar {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  box-shadow: 0 4px 20px rgba(27,58,107,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-logo {
+  width: 36px; height: 36px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.topbar-sub {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.period-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: 'Georgia', serif;
+  font-size: 26px;
+  color: rgba(255,255,255,0.85);
+}
+
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 0 3px rgba(46,204,113,0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(46,204,113,0.3); }
+  50%       { box-shadow: 0 0 0 6px rgba(46,204,113,0.1); }
+}
+
+/* ── NAV TABS ────────────────────────────────────────────────────────────── */
+.nav {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.nav-tab {
+  padding: 16px 26px;
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-mid);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.2px;
+}
+
+.nav-tab:hover { color: var(--blue); }
+
+.nav-tab.active {
+  color: var(--blue);
+  border-bottom-color: var(--orange);
+}
+
+.nav-tab .tab-icon { font-size: 30px; }
+
+/* ── MAIN ────────────────────────────────────────────────────────────────── */
+.main {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SECTION HEADER ──────────────────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Georgia', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.3px;
+}
+
+.section-title span {
+  color: var(--orange);
+}
+
+.section-sub {
+  font-size: 26px;
+  color: var(--text-soft);
+  font-family: 'Georgia', serif;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ── GRID LAYOUTS ────────────────────────────────────────────────────────── */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; margin-bottom: 24px; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-bottom: 24px; }
+
+/* ── CARD ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: 12px 12px 0 0;
+}
+
+.card-title {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+}
+
+.card-value {
+  font-family: 'Georgia', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.card-value.orange { color: var(--orange); }
+.card-value.green  { color: var(--green); }
+
+.card-label {
+  font-size: 26px;
+  color: var(--text-mid);
+  font-family: 'Georgia', serif;
+}
+
+/* ── SEMÁFORO ────────────────────────────────────────────────────────────── */
+.semaforo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.5px;
+}
+
+.semaforo.verde   { background: var(--green-lt);  color: var(--green); }
+.semaforo.amarillo{ background: var(--yellow-lt); color: var(--yellow); }
+.semaforo.rojo    { background: var(--red-lt);    color: var(--red); }
+
+.semaforo::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.semaforo.verde::before    { background: var(--green); }
+.semaforo.amarillo::before { background: var(--yellow); }
+.semaforo.rojo::before     { background: var(--red); }
+
+/* ── PROGRESS BAR ────────────────────────────────────────────────────────── */
+.progress-wrap {
+  margin: 10px 0 4px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.progress-label {
+  font-size: 26px;
+  color: var(--text);
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  max-width: 70%;
+  line-height: 1.3;
+}
+
+.progress-pct {
+  font-size: 36px;
+  font-weight: 700;
+  font-family: 'Georgia', serif;
+}
+
+.progress-track {
+  background: var(--border);
+  border-radius: 8px;
+  height: 9px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.progress-fill.verde    { background: linear-gradient(90deg, var(--green), #2ecc71); }
+.progress-fill.amarillo { background: linear-gradient(90deg, var(--yellow), #f1c40f); }
+.progress-fill.rojo     { background: linear-gradient(90deg, var(--red), #e74c3c); }
+.progress-fill.blue     { background: linear-gradient(90deg, var(--blue), var(--blue-mid)); }
+.progress-fill.orange   { background: linear-gradient(90deg, var(--orange), var(--orange-lt)); }
+
+.progress-meta {
+  font-size: 23px;
+  color: var(--text-soft);
+  font-family: 'Georgia', serif;
+  margin-top: 3px;
+  text-align: right;
+}
+
+/* ── OKR CARD ────────────────────────────────────────────────────────────── */
+.okr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.okr-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.okr-header.blue   { background: var(--blue); }
+.okr-header.orange { background: var(--orange); }
+.okr-header.green  { background: var(--green); }
+
+.okr-number {
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.2);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.okr-title-wrap { flex: 1; }
+
+.okr-title {
+  font-family: 'Georgia', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.okr-pct-badge {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-family: 'Georgia', serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.okr-body { padding: 6px 0; }
+
+.kr-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 110px 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.kr-row:last-child { border-bottom: none; }
+.kr-row:hover { background: var(--bg); }
+
+.kr-info {}
+
+.kr-code {
+  font-family: 'Georgia', serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 3px;
+}
+
+.kr-desc {
+  font-family: 'Georgia', serif;
+  font-size: 26px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.kr-actual {
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue);
+  text-align: center;
+}
+
+.kr-meta-label {
+  font-size: 23px;
+  color: var(--text-soft);
+  text-align: center;
+  margin-top: 1px;
+}
+
+.kr-meta-val {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: var(--text-mid);
+  text-align: center;
+}
+
+/* ── KPI TABLE ────────────────────────────────────────────────────────────── */
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+}
+
+.kpi-table th {
+  background: var(--blue);
+  color: #fff;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.kpi-table th:first-child { border-radius: 8px 0 0 0; }
+.kpi-table th:last-child  { border-radius: 0 8px 0 0; }
+
+.kpi-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.kpi-table tr:last-child td { border-bottom: none; }
+.kpi-table tr:nth-child(even) td { background: var(--bg); }
+.kpi-table tr:hover td { background: var(--blue-light); }
+
+.kpi-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.kpi-tag.agro { background: #e8f4e8; color: var(--green); }
+.kpi-tag.vida { background: var(--orange-bg); color: var(--orange); }
+.kpi-tag.ambos{ background: var(--blue-light); color: var(--blue); }
+
+/* ── DONUT CHART ──────────────────────────────────────────────────────────── */
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.donut-svg { transform: rotate(-90deg); }
+
+.donut-center {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.donut-pct {
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.donut-label {
+  font-size: 24px;
+  color: var(--text-soft);
+  font-family: 'Georgia', serif;
+}
+
+/* ── BAR CHART ────────────────────────────────────────────────────────────── */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-lbl {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: var(--text-mid);
+  width: 140px;
+  flex-shrink: 0;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.bar-track {
+  flex: 1;
+  height: 22px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-right: 8px;
+  justify-content: flex-end;
+  transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.bar-fill span {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ── SPEEDOMETER ──────────────────────────────────────────────────────────── */
+.gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+}
+
+/* ── INVESTMENT CHART ─────────────────────────────────────────────────────── */
+.inv-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 160px;
+  padding: 0 8px;
+  margin-top: 12px;
+}
+
+.inv-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.inv-bar {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  font-family: 'Georgia', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  transition: height 1.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.inv-bar-label {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: var(--text-mid);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── STAT ROW ─────────────────────────────────────────────────────────────── */
+.stat-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.stat-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  flex: 1;
+  min-width: 120px;
+  box-shadow: var(--shadow);
+}
+
+.stat-chip-val {
+  font-family: 'Georgia', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.stat-chip-lbl {
+  font-size: 24px;
+  color: var(--text-soft);
+  font-family: 'Georgia', serif;
+  margin-top: 3px;
+}
+
+/* ── LEGEND ───────────────────────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 24px;
+  color: var(--text-mid);
+  font-family: 'Georgia', serif;
+}
+
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── FOOTER ───────────────────────────────────────────────────────────────── */
+.dash-footer {
+  background: var(--blue);
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.dash-footer-text {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+}
+
+.dash-footer-group {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* ── ANIMATIONS ───────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel.active > * {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.panel.active > *:nth-child(2) { animation-delay: 0.05s; }
+.panel.active > *:nth-child(3) { animation-delay: 0.10s; }
+.panel.active > *:nth-child(4) { animation-delay: 0.15s; }
+.panel.active > *:nth-child(5) { animation-delay: 0.20s; }
+
+/* ── INSIGHT BOX ──────────────────────────────────────────────────────────── */
+.insight {
+  background: linear-gradient(135deg, var(--blue-light) 0%, #eef4ff 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-family: 'Georgia', serif;
+  font-size: 36px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.insight.orange {
+  background: var(--orange-bg);
+  border-left-color: var(--orange);
+}
+
+.insight.green {
+  background: var(--green-lt);
+  border-left-color: var(--green);
+}
+
+.insight strong { color: var(--blue); }
+.insight.orange strong { color: var(--orange); }
+.insight.green strong  { color: var(--green); }
+
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">🛡️</div>
+    <div>
+      <div class="topbar-title">Ecosistema de Resiliencia Integral — SURA</div>
+      <div class="topbar-sub">Dashboard OKRs · Gerencia Estratégica · Grupo 9</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="period-badge">📅 Corte: Q3 · Año 1 (Sep 2026)</div>
+    <div class="status-dot" title="Monitoreo activo"></div>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ── -->
+<div class="nav">
+  <div class="nav-tab active" onclick="showPanel('p1',this)"><span class="tab-icon">🏠</span>Visión General</div>
+  <div class="nav-tab" onclick="showPanel('p2',this)"><span class="tab-icon">🛰️</span>Agro-Satelital</div>
+  <div class="nav-tab" onclick="showPanel('p3',this)"><span class="tab-icon">❤️</span>Vida Híbrido</div>
+  <div class="nav-tab" onclick="showPanel('p4',this)"><span class="tab-icon">📊</span>KPIs Operativos</div>
+  <div class="nav-tab" onclick="showPanel('p5',this)"><span class="tab-icon">💰</span>Inversión & ROI</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PANEL 1 — VISIÓN GENERAL                                                -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="main">
+<div id="p1" class="panel active">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">Visión General del <span>Ecosistema</span></div>
+      <div class="section-sub">Estado consolidado de OKRs corporativos · Corte Q3 Año 1 · Septiembre 2026</div>
+    </div>
+  </div>
+
+  <!-- STAT CHIPS -->
+  <div class="stat-row">
+    <div class="stat-chip">
+      <div class="stat-chip-val" style="color:var(--orange)">$9.000M</div>
+      <div class="stat-chip-lbl">Inversión total COP</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val">82.000</div>
+      <div class="stat-chip-lbl">Asegurados activos</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val">148.000</div>
+      <div class="stat-chip-lbl">Hectáreas monitoreadas</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val" style="color:var(--green)">62%</div>
+      <div class="stat-chip-lbl">Cumplimiento OKRs global</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val">8</div>
+      <div class="stat-chip-lbl">Alianzas estratégicas</div>
+    </div>
+    <div class="stat-chip">
+      <div class="stat-chip-val" style="color:var(--yellow)">58</div>
+      <div class="stat-chip-lbl">NPS promedio</div>
+    </div>
+  </div>
+
+  <!-- OKR C1 -->
+  <div class="okr-card">
+    <div class="okr-header blue">
+      <div class="okr-number">C1</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Conquistar Océanos Azules en segmentos desatendidos</div>
+      </div>
+      <div class="okr-pct-badge">68%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 1.1</div>
+          <div class="kr-desc">Nuevos asegurados en segmentos informales y rurales</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">82.000 / 150.000 acumulados</span>
+                <span class="progress-pct" style="color:var(--yellow)">55%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:55%"></div></div>
+              <div class="progress-meta">Meta año 1: 50.000 ✓ superada · Meta acumulada 2028: 1.000.000</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">82.000</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">50.000 / 1M</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">En meta</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 1.2</div>
+          <div class="kr-desc">Hectáreas aseguradas con tecnología satelital</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">148.000 ha / 100.000 ha meta</span>
+                <span class="progress-pct" style="color:var(--green)">148%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Meta superada en +48% · Expandiendo a nuevos clusters</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">148.000 ha</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">100.000 / 500.000 ha</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 1.3</div>
+          <div class="kr-desc">Revenue por nuevos productos como % del total SURA</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">1.8% / 3% meta año 1</span>
+                <span class="progress-pct" style="color:var(--yellow)">60%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:60%"></div></div>
+              <div class="progress-meta">Proyección fin de año: ~2.6% · Revisión de estrategia de ventas recomendada</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">1.8%</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">3% / 15%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En riesgo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR C2 -->
+  <div class="okr-card">
+    <div class="okr-header orange">
+      <div class="okr-number">C2</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Liderar la transformación digital del sector asegurador colombiano</div>
+      </div>
+      <div class="okr-pct-badge">71%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 2.1</div>
+          <div class="kr-desc">Pagos automáticos sin intervención humana (%)</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">52% automatización / meta 60%</span>
+                <span class="progress-pct" style="color:var(--yellow)">87%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:87%"></div></div>
+              <div class="progress-meta">Proyección fin de año: 61% · Muy cerca de la meta</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">52%</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">60% / 95%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En riesgo</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 2.2</div>
+          <div class="kr-desc">Tiempo promedio de indemnización (días)</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">2.1 días promedio / meta &lt; 5 días</span>
+                <span class="progress-pct" style="color:var(--green)">Superado</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Meta superada · Trabajando hacia meta 2028: &lt; 24 horas</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">2.1 días</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&lt; 5 días / &lt; 1 día</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 2.3</div>
+          <div class="kr-desc">NPS (Net Promoter Score) en nuevos segmentos</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">NPS actual: 58 / meta &gt; 50</span>
+                <span class="progress-pct" style="color:var(--green)">116%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Meta superada · Alta satisfacción en segmento rural (NPS 62) y digital (NPS 54)</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">58</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt; 50 / &gt; 70</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR C3 -->
+  <div class="okr-card">
+    <div class="okr-header" style="background:var(--green)">
+      <div class="okr-number">C3</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Garantizar la sostenibilidad financiera del portafolio dual</div>
+      </div>
+      <div class="okr-pct-badge">47%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 3.1</div>
+          <div class="kr-desc">Ratio de siniestralidad vs. prima emitida (%)</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">Siniestralidad actual: 71% / meta &lt; 65%</span>
+                <span class="progress-pct" style="color:var(--red)">Fuera de meta</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill rojo" style="width:100%"></div></div>
+              <div class="progress-meta">⚠ Acción requerida · Evento climático El Niño impactó cosechas en Q2. Plan de acción activo</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--red)">71%</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&lt; 65% / &lt; 55%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo rojo">Alerta</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 3.2</div>
+          <div class="kr-desc">ROI del portafolio dual</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">ROI actual: -12% / meta: Punto de Equilibrio</span>
+                <span class="progress-pct" style="color:var(--yellow)">En proceso</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:65%"></div></div>
+              <div class="progress-meta">Esperado: alcanzar punto de equilibrio en Q4 año 1 · Proyección 2028: +22%</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">-12%</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">Eq. / &gt;20%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En proceso</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR 3.3</div>
+          <div class="kr-desc">Tasa de retención de clientes (%)</div>
+          <div style="margin-top:8px;">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">Retención: 76% / meta &gt; 70%</span>
+                <span class="progress-pct" style="color:var(--green)">109%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Meta superada · El componente preventivo del Vida Híbrido tiene efecto positivo en retención</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">76%</div><div class="kr-meta-label">Actual Q3</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt;70% / &gt;85%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight orange">
+    <strong>Análisis del período Q3:</strong> El portafolio dual alcanza un cumplimiento global del <strong>62%</strong> al tercer trimestre. Las métricas de adopción (hectáreas y asegurados) superan las metas, lo que valida la propuesta de valor. El principal desafío es la <strong>siniestralidad del 71%</strong>, impactada por el fenómeno El Niño en Q2. Se recomienda activar la estrategia de reaseguro paramétrico internacional y reforzar el modelo predictivo de alertas tempranas para Q4.
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PANEL 2 — AGRO-SATELITAL                                                -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="p2" class="panel">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">🛰️ SURA <span>Agro-Satelital</span> Paramétrico</div>
+      <div class="section-sub">Unidad de Resiliencia Agro-Digital · OKRs específicos · Q3 Año 1</div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-accent" style="background:var(--green)"></div>
+      <div class="card-title">Hectáreas Activas</div>
+      <div class="card-value green">148.000</div>
+      <div class="card-label">Meta año 1: 100.000 ha</div>
+      <div style="margin-top:8px"><span class="semaforo verde">+48% sobre meta</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue)"></div>
+      <div class="card-title">Alianzas Firmadas</div>
+      <div class="card-value">8</div>
+      <div class="card-label">Meta año 1: 5 alianzas</div>
+      <div style="margin-top:8px"><span class="semaforo verde">160% cumplimiento</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-title">Cultivos Cubiertos</div>
+      <div class="card-value orange">3</div>
+      <div class="card-label">Café · Banano · Cereales</div>
+      <div style="margin-top:8px"><span class="semaforo verde">En meta</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--yellow)"></div>
+      <div class="card-title">Precisión del Índice</div>
+      <div class="card-value" style="color:var(--yellow)">78%</div>
+      <div class="card-label">Meta año 1: &gt; 80%</div>
+      <div style="margin-top:8px"><span class="semaforo amarillo">En ajuste</span></div>
+    </div>
+  </div>
+
+  <!-- OKR A1 -->
+  <div class="okr-card">
+    <div class="okr-header" style="background:var(--green)">
+      <div class="okr-number">A1</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Ser la plataforma líder de seguros paramétricos en la región andina</div>
+      </div>
+      <div class="okr-pct-badge">121%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A1.1</div>
+          <div class="kr-desc">Hectáreas monitoreadas activamente</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">148.000 ha / 100.000 ha meta</span>
+                <span class="progress-pct" style="color:var(--green)">148%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Expansión a cacao y palma proyectada para Q1 Año 2</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">148.000 ha</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">100.000 / 500.000</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A1.2</div>
+          <div class="kr-desc">Alianzas con gremios y bancos agrarios firmadas</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">8 alianzas activas / meta 5</span>
+                <span class="progress-pct" style="color:var(--green)">160%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Banco Agrario, FNC, Augura, Fenalce, Fedearroz + 3 cooperativas regionales</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">8</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">5 / 20</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A1.3</div>
+          <div class="kr-desc">Cultivos con índices paramétricos calibrados y activos</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">3 cultivos activos / meta 3</span>
+                <span class="progress-pct" style="color:var(--green)">100%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Café (NDVI/NDWI calibrado), Banano (precipitación), Cereales (estrés hídrico)</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">3</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">3 / 10</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">En meta</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR A2 -->
+  <div class="okr-card">
+    <div class="okr-header blue">
+      <div class="okr-number">A2</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Demostrar la superioridad técnica del modelo paramétrico</div>
+      </div>
+      <div class="okr-pct-badge">76%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A2.1</div>
+          <div class="kr-desc">Precisión del índice vs. pérdida real del agricultor (%)</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">78% precisión / meta &gt; 80%</span>
+                <span class="progress-pct" style="color:var(--yellow)">97% del camino</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:78%"></div></div>
+              <div class="progress-meta">Desviación en cultivos de banano por variabilidad microclimática. Refinamiento en proceso</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">78%</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt;80% / &gt;92%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En ajuste</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A2.2</div>
+          <div class="kr-desc">Reducción de disputas por indemnización vs. seguros tradicionales</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">-68% disputas / meta -50%</span>
+                <span class="progress-pct" style="color:var(--green)">Superado</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">La objetividad satelital reduce drásticamente conflictos. Cero litigios formales en Q3</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">-68%</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">-50% / -90%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-A2.3</div>
+          <div class="kr-desc">Alertas preventivas satelitales enviadas por temporada / agricultor</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">7.2 alertas/agricultor (temporada) / meta &gt; 5</span>
+                <span class="progress-pct" style="color:var(--green)">144%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Alta valoración del servicio preventivo · 91% de los agricultores abren las alertas SMS/Push</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">7.2</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt;5 / &gt;12</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BAR CHART DISTRIBUCIÓN POR CULTIVO -->
+  <div class="card">
+    <div class="card-accent" style="background:var(--green)"></div>
+    <div class="card-title">Distribución de Hectáreas por Cultivo (Q3 · 148.000 ha totales)</div>
+    <div class="bar-chart" style="margin-top:12px">
+      <div class="bar-row">
+        <div class="bar-lbl">☕ Café</div>
+        <div class="bar-track"><div class="bar-fill" style="width:52%;background:linear-gradient(90deg,#5d4037,#8d6e63)"><span>76.960 ha (52%)</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl">🍌 Banano</div>
+        <div class="bar-track"><div class="bar-fill" style="width:28%;background:linear-gradient(90deg,#f9a825,#fdd835)"><span>41.440 ha (28%)</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl">🌾 Cereales</div>
+        <div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,var(--green),#43a047)"><span>29.600 ha (20%)</span></div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#8d6e63"></div>Café — Eje Cafetero</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fdd835"></div>Banano — Urabá y Mag.</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Cereales — Llanos Orientales</div>
+    </div>
+  </div>
+
+  <div class="insight green">
+    <strong>Análisis Agro-Satelital Q3:</strong> El producto supera las metas de adopción con <strong>148.000 hectáreas activas</strong> (+48% sobre la meta). El diferencial de eliminar disputas por indemnización está validado: <strong>-68% de conflictos</strong> vs. seguros tradicionales. El área de mejora prioritaria es la precisión del índice paramétrico en cultivos de banano (78% vs. meta 80%), donde la variabilidad microclimática de Urabá requiere calibración adicional de los modelos NDWI. Plan de acción activo con PlanetLabs para Q4.
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PANEL 3 — VIDA HÍBRIDO                                                  -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="p3" class="panel">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">❤️ SURA Vida <span>Híbrido</span> Modular</div>
+      <div class="section-sub">Unidad de Inclusión y Bienestar Modular · OKRs específicos · Q3 Año 1</div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-title">Asegurados Activos</div>
+      <div class="card-value orange">32.000</div>
+      <div class="card-label">Meta año 1: 50.000</div>
+      <div style="margin-top:8px"><span class="semaforo amarillo">64% de meta</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue)"></div>
+      <div class="card-title">Alianzas Digitales</div>
+      <div class="card-value">3</div>
+      <div class="card-label">Rappi · Ifood · Workana</div>
+      <div style="margin-top:8px"><span class="semaforo verde">En meta</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--green)"></div>
+      <div class="card-title">% Segmento Rural</div>
+      <div class="card-value green">34%</div>
+      <div class="card-label">Meta: &gt; 30%</div>
+      <div style="margin-top:8px"><span class="semaforo verde">Superado</span></div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--yellow)"></div>
+      <div class="card-title">Tasa Up-selling</div>
+      <div class="card-value" style="color:var(--yellow)">3.2%</div>
+      <div class="card-label">Meta año 1: 5%</div>
+      <div style="margin-top:8px"><span class="semaforo amarillo">En construcción</span></div>
+    </div>
+  </div>
+
+  <!-- OKR V1 -->
+  <div class="okr-card">
+    <div class="okr-header orange">
+      <div class="okr-number">V1</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Cerrar la brecha de protección social en Colombia</div>
+      </div>
+      <div class="okr-pct-badge">66%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V1.1</div>
+          <div class="kr-desc">Nuevos asegurados en economía informal (freelancers / rurales)</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">32.000 asegurados / meta 50.000</span>
+                <span class="progress-pct" style="color:var(--yellow)">64%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:64%"></div></div>
+              <div class="progress-meta">Canal cooperativas (rural) crece 2x más rápido que canal apps. Rebalancear inversión en Q4</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">32.000</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">50.000 / 500K</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En riesgo</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V1.2</div>
+          <div class="kr-desc">Alianzas con plataformas de trabajo digital firmadas</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">3 alianzas activas / meta 3</span>
+                <span class="progress-pct" style="color:var(--green)">100%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Rappi (23.000 domiciliarios), Ifood (8.500 riders), Workana (7.200 freelancers)</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">3</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">3 / 15</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">En meta</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V1.3</div>
+          <div class="kr-desc">% de clientes del segmento rural sobre base total</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">34% rural / meta &gt; 30%</span>
+                <span class="progress-pct" style="color:var(--green)">113%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Canal cooperativas agrarias superó expectativas · Efecto de sinergia con Agro-Satelital</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">34%</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt;30% / &gt;40%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">Superado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKR V2 -->
+  <div class="okr-card">
+    <div class="okr-header blue">
+      <div class="okr-number">V2</div>
+      <div class="okr-title-wrap">
+        <div class="okr-title">Demostrar el valor del enfoque preventivo en vida</div>
+      </div>
+      <div class="okr-pct-badge">89%</div>
+    </div>
+    <div class="okr-body">
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V2.1</div>
+          <div class="kr-desc">Teleconsultas médicas realizadas por asegurado / año</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">1.8 consultas/asegurado (proyectado 2.4/año) / meta &gt; 2</span>
+                <span class="progress-pct" style="color:var(--green)">120%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill verde" style="width:100%"></div></div>
+              <div class="progress-meta">Telemedicina: el servicio más valorado · 89% de satisfacción en post-consulta</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual" style="color:var(--green)">1.8 / año</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">&gt;2 / &gt;5</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo verde">En meta</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V2.2</div>
+          <div class="kr-desc">Reducción de siniestralidad en clientes con prevención activa vs. sin ella</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">-8% siniestros en clientes activos / meta -10%</span>
+                <span class="progress-pct" style="color:var(--yellow)">80%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:80%"></div></div>
+              <div class="progress-meta">Resultado promisorio para 9 meses de operación · Proyección fin de año: -11%</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">-8%</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">-10% / -25%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En ruta</span></div>
+      </div>
+      <div class="kr-row">
+        <div class="kr-info">
+          <div class="kr-code">KR-V2.3</div>
+          <div class="kr-desc">Tasa de up-selling de microseguro a póliza de vida completa</div>
+          <div style="margin-top:8px">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span class="progress-label">3.2% conversión / meta 5%</span>
+                <span class="progress-pct" style="color:var(--yellow)">64%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill amarillo" style="width:64%"></div></div>
+              <div class="progress-meta">Requiere maduración del cliente (6-12 meses de uso preventivo antes de convertir). Tendencia positiva</div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center"><div class="kr-actual">3.2%</div><div class="kr-meta-label">Q3 Actual</div></div>
+        <div style="text-align:center"><div class="kr-meta-val">5% / 20%</div><div class="kr-meta-label">Meta A1 / A3</div></div>
+        <div style="text-align:center"><span class="semaforo amarillo">En proceso</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Distribución de asegurados -->
+  <div class="card">
+    <div class="card-accent" style="background:var(--orange)"></div>
+    <div class="card-title">Distribución de Asegurados por Segmento (Q3 · 32.000 activos)</div>
+    <div class="bar-chart" style="margin-top:12px">
+      <div class="bar-row">
+        <div class="bar-lbl">🚴 Riders / Domiciliarios</div>
+        <div class="bar-track"><div class="bar-fill" style="width:44%;background:linear-gradient(90deg,var(--orange),var(--orange-lt))"><span>14.080 (44%)</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl">👨‍🌾 Productor Rural</div>
+        <div class="bar-track"><div class="bar-fill" style="width:34%;background:linear-gradient(90deg,var(--green),#43a047)"><span>10.880 (34%)</span></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl">💻 Freelancers Digitales</div>
+        <div class="bar-track"><div class="bar-fill" style="width:22%;background:linear-gradient(90deg,var(--blue),var(--blue-mid))"><span>7.040 (22%)</span></div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Riders/Domiciliarios — Canal Rappi/Ifood</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Rural — Canal cooperativas</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Freelancers — Canal Workana y digital</div>
+    </div>
+  </div>
+
+  <div class="insight orange">
+    <strong>Análisis Vida Híbrido Q3:</strong> El producto valida su propuesta de valor en prevención: los clientes con telemedicina activa muestran <strong>-8% de siniestralidad</strong> vs. clientes inactivos. El principal desafío es la adopción total (64% de meta). El análisis indica que el canal de cooperativas rurales crece 2x más rápido que el canal digital. Se recomienda <strong>rebalancear el presupuesto de marketing hacia Q4</strong>, priorizando cooperativas y añadiendo una alianza con plataforma de nómadas digitales (ej. Remote.co) para impulsar el segmento freelance.
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PANEL 4 — KPIs OPERATIVOS                                               -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="p4" class="panel">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">📊 KPIs <span>Operativos</span> de Seguimiento</div>
+      <div class="section-sub">Monitoreo táctico mensual/trimestral · Corte Q3 · Septiembre 2026</div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Semáforo de interpretación:</strong> <span class="semaforo verde" style="margin:0 4px">En meta</span> Indicador cumple o supera la meta · <span class="semaforo amarillo" style="margin:0 4px">Vigilancia</span> Entre 75-99% de la meta · <span class="semaforo rojo" style="margin:0 4px">Alerta</span> Por debajo del 75% de la meta · Se requiere acción correctiva inmediata.
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="kpi-table">
+      <thead>
+        <tr>
+          <th style="width:26%">KPI</th>
+          <th style="width:12%">Producto</th>
+          <th style="width:14%">Valor Actual Q3</th>
+          <th style="width:13%">Meta</th>
+          <th style="width:21%">Progreso</th>
+          <th style="width:8%">Frecuencia</th>
+          <th style="width:6%">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tasa de activación del índice paramétrico</strong><br><span style="font-size:24px;color:var(--text-soft)">% de pólizas con activación de pago en el período</span></td>
+          <td><span class="kpi-tag agro">Agro</span></td>
+          <td style="font-weight:700;color:var(--green)">14.2%</td>
+          <td>&lt; 20%</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill verde" style="width:100%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Dentro del rango esperado</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Mensual</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tiempo promedio de pago (días)</strong><br><span style="font-size:24px;color:var(--text-soft)">Días desde activación del índice hasta transferencia</span></td>
+          <td><span class="kpi-tag agro">Agro</span></td>
+          <td style="font-weight:700;color:var(--green)">2.1 días</td>
+          <td>&lt; 3 días</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill verde" style="width:100%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Superando la meta</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Mensual</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura geográfica satelital (%)</strong><br><span style="font-size:24px;color:var(--text-soft)">% de hectáreas aseguradas con monitoreo activo</span></td>
+          <td><span class="kpi-tag agro">Agro</span></td>
+          <td style="font-weight:700;color:var(--green)">99.1%</td>
+          <td>&gt; 98%</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill verde" style="width:100%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Excelente cobertura</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Semanal</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tasa de activación/desactivación de coberturas</strong><br><span style="font-size:24px;color:var(--text-soft)">% de clientes que modifican módulos activos en el mes</span></td>
+          <td><span class="kpi-tag vida">Vida</span></td>
+          <td style="font-weight:700;color:var(--yellow)">27%</td>
+          <td>&lt; 30%</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill amarillo" style="width:85%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Alta flexibilidad = alta actividad</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Mensual</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Uso de telemedicina por asegurado</strong><br><span style="font-size:24px;color:var(--text-soft)">Consultas promedio por asegurado activo en el mes</span></td>
+          <td><span class="kpi-tag vida">Vida</span></td>
+          <td style="font-weight:700;color:var(--green)">0.24 / mes</td>
+          <td>&gt; 0.2/mes</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill verde" style="width:100%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Superando la meta en 20%</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Mensual</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>Costo de Adquisición de Cliente — CAC (COP)</strong><br><span style="font-size:24px;color:var(--text-soft)">Inversión en marketing / Nuevos clientes adquiridos</span></td>
+          <td><span class="kpi-tag ambos">Ambos</span></td>
+          <td style="font-weight:700;color:var(--yellow)">$148.000</td>
+          <td>Tendencia ↓</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill amarillo" style="width:70%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Q1: $210K · Q2: $178K · Q3: $148K ↓</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Trimestral</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+        <tr>
+          <td><strong>LTV / CAC (Ratio de valor de vida sobre adquisición)</strong><br><span style="font-size:24px;color:var(--text-soft)">Valor de vida del cliente vs. costo de adquirirlo</span></td>
+          <td><span class="kpi-tag ambos">Ambos</span></td>
+          <td style="font-weight:700;color:var(--yellow)">2.1x</td>
+          <td>&gt; 3x</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill amarillo" style="width:70%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Mejorando. Proyección Q4: 2.7x. Meta 3x en Q2 Año 2</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Trimestral</td>
+          <td style="text-align:center"><span class="semaforo amarillo">⚠</span></td>
+        </tr>
+        <tr>
+          <td><strong>NPS — Net Promoter Score</strong><br><span style="font-size:24px;color:var(--text-soft)">% Promotores minus % Detractores · Escala -100 a +100</span></td>
+          <td><span class="kpi-tag ambos">Ambos</span></td>
+          <td style="font-weight:700;color:var(--green)">58</td>
+          <td>&gt; 50</td>
+          <td>
+            <div class="progress-track" style="height:7px"><div class="progress-fill verde" style="width:100%"></div></div>
+            <div style="font-size:23px;color:var(--text-soft);margin-top:3px">Agro: 62 · Vida Rural: 61 · Vida Digital: 54</div>
+          </td>
+          <td style="text-align:center;font-size:24px">Trimestral</td>
+          <td style="text-align:center"><span class="semaforo verde">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RESUMEN SEMÁFORO -->
+  <div class="grid-3">
+    <div class="card" style="text-align:center">
+      <div class="card-accent" style="background:var(--green)"></div>
+      <div style="font-size:48px;margin:8px 0">✅</div>
+      <div class="card-value green">5</div>
+      <div class="card-label">KPIs en meta o superados</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-accent" style="background:var(--yellow)"></div>
+      <div style="font-size:48px;margin:8px 0">⚠️</div>
+      <div class="card-value" style="color:var(--yellow)">2</div>
+      <div class="card-label">KPIs en vigilancia (75-99%)</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="card-accent" style="background:var(--red)"></div>
+      <div style="font-size:48px;margin:8px 0">🔴</div>
+      <div class="card-value" style="color:var(--red)">1</div>
+      <div class="card-label">KPI en alerta (siniestralidad)</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PANEL 5 — INVERSIÓN & ROI                                               -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div id="p5" class="panel">
+
+  <div class="section-header">
+    <div>
+      <div class="section-title">💰 Inversión & <span>Proyección ROI</span></div>
+      <div class="section-sub">Análisis financiero del portafolio dual · Horizonte 2026-2028</div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue)"></div>
+      <div class="card-title">Inversión Agro-Satelital</div>
+      <div class="card-value">$4.700M</div>
+      <div class="card-label">COP · Año 1</div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-title">Inversión Vida Híbrido</div>
+      <div class="card-value orange">$4.300M</div>
+      <div class="card-label">COP · Año 1</div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--green)"></div>
+      <div class="card-title">Inversión Total</div>
+      <div class="card-value green">$9.000M</div>
+      <div class="card-label">COP · Portafolio Dual</div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--yellow)"></div>
+      <div class="card-title">ROI Proyectado 2028</div>
+      <div class="card-value" style="color:var(--yellow)">&gt; 20%</div>
+      <div class="card-label">Post punto de equilibrio</div>
+    </div>
+  </div>
+
+  <!-- PROYECCIÓN DE INGRESOS -->
+  <div class="card">
+    <div class="card-accent" style="background:var(--blue)"></div>
+    <div class="card-title">Proyección de Ingresos vs. Costos (Miles de Millones COP)</div>
+    <div class="inv-bars" style="margin-top:20px; align-items:flex-end; height:200px;">
+      <!-- Inversión Año 1 -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:160px;background:linear-gradient(180deg,var(--red),#e74c3c)">-$9.0B</div>
+        <div class="inv-bar-label">Inversión<br>Año 1 (2026)</div>
+      </div>
+      <!-- Ingresos Q3 Año 1 -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:60px;background:linear-gradient(180deg,var(--yellow),#f1c40f)">$3.2B</div>
+        <div class="inv-bar-label">Ingresos<br>Q3 Año 1</div>
+      </div>
+      <!-- Proyección Año 1 -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:85px;background:linear-gradient(180deg,var(--yellow),#f39c12)">$8.7B</div>
+        <div class="inv-bar-label">Proyección<br>Fin Año 1</div>
+      </div>
+      <!-- Punto de equilibrio -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:92px;background:linear-gradient(180deg,var(--blue-mid),var(--blue))">$9.1B</div>
+        <div class="inv-bar-label">Punto de<br>Equilibrio (Q1 2027)</div>
+      </div>
+      <!-- Año 2 -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:120px;background:linear-gradient(180deg,#27ae60,var(--green))">$13.5B</div>
+        <div class="inv-bar-label">Ingresos<br>Año 2 (2027)</div>
+      </div>
+      <!-- Año 3 -->
+      <div class="inv-bar-wrap">
+        <div class="inv-bar" style="height:190px;background:linear-gradient(180deg,#1e8449,var(--green))">$24.8B</div>
+        <div class="inv-bar-label">Ingresos<br>Año 3 (2028)</div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:14px">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Inversión inicial</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--yellow)"></div>Ingresos en construcción</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Punto de equilibrio</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Rentabilidad positiva</div>
+    </div>
+  </div>
+
+  <!-- DESGLOSE INVERSIÓN -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-accent" style="background:var(--blue)"></div>
+      <div class="card-title">Desglose Inversión — SURA Agro-Satelital ($4.700M COP)</div>
+      <div class="bar-chart" style="margin-top:12px">
+        <div class="bar-row">
+          <div class="bar-lbl">Reserva técnica</div>
+          <div class="bar-track"><div class="bar-fill" style="width:53%;background:linear-gradient(90deg,var(--blue),var(--blue-mid))"><span>$2.500M (53%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Algoritmos / APIs</div>
+          <div class="bar-track"><div class="bar-fill" style="width:26%;background:linear-gradient(90deg,var(--blue-mid),#4a90d9)"><span>$1.200M (26%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Datos satelitales</div>
+          <div class="bar-track"><div class="bar-fill" style="width:13%;background:linear-gradient(90deg,#4a90d9,#74b9ff)"><span>$600M (13%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Marketing / Alianzas</div>
+          <div class="bar-track"><div class="bar-fill" style="width:8%;background:linear-gradient(90deg,#74b9ff,#a8d8ff)"><span>$400M (8%)</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-accent" style="background:var(--orange)"></div>
+      <div class="card-title">Desglose Inversión — SURA Vida Híbrido ($4.300M COP)</div>
+      <div class="bar-chart" style="margin-top:12px">
+        <div class="bar-row">
+          <div class="bar-lbl">Capital de solvencia</div>
+          <div class="bar-track"><div class="bar-fill" style="width:47%;background:linear-gradient(90deg,var(--orange),#e67e22)"><span>$2.000M (47%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Plataforma modular</div>
+          <div class="bar-track"><div class="bar-fill" style="width:23%;background:linear-gradient(90deg,#e67e22,var(--orange-lt))"><span>$1.000M (23%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Analítica predictiva</div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;background:linear-gradient(90deg,var(--orange-lt),#ffeaa7)"><span>$800M (19%)</span></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-lbl">Canales / Alianzas</div>
+          <div class="bar-track"><div class="bar-fill" style="width:11%;background:linear-gradient(90deg,#ffeaa7,#ffe0b2)"><span>$500M (11%)</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Análisis Financiero Q3:</strong> Con ingresos acumulados de <strong>$3.200 millones COP</strong> al tercer trimestre, el portafolio dual proyecta cerrar el año 1 con <strong>$8.700 millones COP</strong> en ingresos totales — un 97% de la inversión inicial. El <strong>punto de equilibrio se proyecta para Q1 del Año 2</strong> (marzo 2027), consistente con la clasificación BCG de Producto Interrogante en transición hacia Estrella. La alta siniestralidad del Q2 (fenómeno El Niño) impactó negativamente las proyecciones de corto plazo, pero el reaseguro paramétrico internacional absorbió el 68% de la exposición, validando la estructura financiera del modelo.
+  </div>
+
+</div>
+</div><!-- /main -->
+
+<!-- ── FOOTER ── -->
+<div class="dash-footer">
+  <div class="dash-footer-text">ECOSISTEMA DE RESILIENCIA INTEGRAL · SURAMERICANA DE SEGUROS · DASHBOARD OKRs</div>
+  <div class="dash-footer-group">Grupo 9 — Gerencia Estratégica · Fundación Universitaria Compensar · 2026</div>
+</div>
+
+<script>
+function showPanel(id, tab) {
+  // Hide all panels
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  // Show selected
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll('#' + id + ' .progress-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = w; }, 50);
+    });
+  }, 50);
+}
+
+// Animate initial panel on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('#p1 .progress-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = w; }, 100);
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>

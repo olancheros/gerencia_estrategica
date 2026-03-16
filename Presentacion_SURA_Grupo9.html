@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosistema de Resiliencia Integral — SURA · Gerencia Estratégica Grupo 9</title>
+<style>
+/* ── RESET & VARIABLES ─────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --blue:      #1B3A6B;
+  --blue-mid:  #2a5298;
+  --blue-lt:   #d6e4f7;
+  --orange:    #E05A00;
+  --orange-lt: #ff8c3a;
+  --green:     #1a7a4a;
+  --green-lt:  #2ecc71;
+  --white:     #ffffff;
+  --off-white: #f7f9fc;
+  --text:      #1a2a40;
+  --text-mid:  #4a5e7a;
+  --gold:      #c49a00;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0a0f1e;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* ── PRESENTATION SHELL ────────────────────────────────────────────── */
+.presentation {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── SLIDE ─────────────────────────────────────────────────────────── */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── NAVIGATION ────────────────────────────────────────────────────── */
+.nav-bar {
+  position: fixed;
+  bottom: 128px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(10,15,30,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 12px 28px;
+  z-index: 1000;
+}
+
+.nav-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.slide-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  background: var(--orange);
+  width: 22px;
+  border-radius: 4px;
+}
+
+.slide-counter {
+  font-family: 'Georgia', serif;
+  font-size: 21px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* ── PRESENTER LABEL ───────────────────────────────────────────────── */
+.presenter-tag {
+  position: fixed;
+  top: 4px;
+  right: 24px;
+  background: rgba(10,15,30,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  z-index: 999;
+}
+
+.presenter-tag span {
+  color: var(--orange-lt);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 1 — PORTADA
+══════════════════════════════════════════════════════════════════════ */
+#s1 {
+  background: linear-gradient(135deg, #060c1a 0%, #0f1f3d 40%, #0d1a35 100%);
+}
+
+.s1-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(27,58,107,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27,58,107,0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.s1-orb1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,90,0,0.15) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  animation: float1 8s ease-in-out infinite;
+}
+
+.s1-orb2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,58,107,0.3) 0%, transparent 70%);
+  bottom: -150px; left: -100px;
+  animation: float2 10s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-30px) scale(1.05); }
+}
+@keyframes float2 {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(20px) scale(0.95); }
+}
+
+.s1-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  padding: 52px 80px;
+  max-width: 780px;
+}
+
+.s1-eyebrow {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--orange-lt);
+  margin-bottom: 20px;
+  animation: slideIn 0.8s ease both;
+}
+
+.s1-title {
+  font-size: 66px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+  animation: slideIn 0.8s 0.1s ease both;
+}
+
+.s1-title em {
+  font-style: normal;
+  color: var(--orange-lt);
+}
+
+.s1-subtitle {
+  font-size: 30px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 36px;
+  font-style: italic;
+  animation: slideIn 0.8s 0.2s ease both;
+}
+
+.s1-divider {
+  width: 80px; height: 4px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  border-radius: 2px;
+  margin-bottom: 32px;
+  animation: slideIn 0.8s 0.3s ease both;
+}
+
+.s1-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: slideIn 0.8s 0.4s ease both;
+}
+
+.s1-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px;
+}
+
+.s1-meta-row strong {
+  color: rgba(255,255,255,0.8);
+}
+
+.s1-badge {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+  animation: fadeScale 1s 0.5s ease both;
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: translateY(-50%) scale(0.85); }
+  to   { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+.s1-pillar {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 22px 26px;
+  width: 280px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.s1-pillar:hover {
+  transform: translateX(-8px);
+  border-color: var(--orange);
+}
+
+.s1-pillar-icon { font-size: 38px; margin-bottom: 8px; }
+.s1-pillar-name {
+  font-size: 22px; font-weight: 700;
+  color: #fff; margin-bottom: 4px;
+}
+.s1-pillar-desc {
+  font-size: 20px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+/* AGENDA STRIP at bottom of slide 1 */
+.s1-agenda {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  padding: 18px 80px;
+  gap: 0;
+  z-index: 2;
+  animation: slideIn 0.8s 0.6s ease both;
+}
+
+.agenda-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 0 0;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.agenda-item:last-child { border-right: none; }
+
+.agenda-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+
+.agenda-txt {
+  font-size: 20px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.3;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 2 — CONTEXTO ESTRATÉGICO
+══════════════════════════════════════════════════════════════════════ */
+#s2 {
+  background: var(--off-white);
+}
+
+.s2-header {
+  background: var(--blue);
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slide-label {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+
+.slide-heading {
+  font-size: 42px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.slide-heading em {
+  font-style: normal;
+  color: var(--orange-lt);
+}
+
+.s2-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  padding: 32px 60px;
+  align-items: start;
+}
+
+.matrix-card {
+  background: #fff;
+  border: 1px solid #e0e8f0;
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: 0 2px 16px rgba(27,58,107,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.matrix-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.matrix-card.blue::before   { background: var(--blue); }
+.matrix-card.orange::before { background: var(--orange); }
+.matrix-card.green::before  { background: var(--green); }
+
+.mc-label {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a9ab8;
+  margin-bottom: 8px;
+}
+
+.mc-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.mc-score {
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.mc-score.blue   { color: var(--blue); }
+.mc-score.orange { color: var(--orange); }
+.mc-score.green  { color: var(--green); }
+
+.mc-detail {
+  font-size: 21px;
+  color: #8a9ab8;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.mc-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.mc-badge.blue   { background: #d6e4f7; color: var(--blue); }
+.mc-badge.orange { background: #fff3ea; color: var(--orange); }
+.mc-badge.green  { background: #e8f7ef; color: var(--green); }
+
+.peyea-visual {
+  margin-top: 16px;
+  position: relative;
+}
+
+.peyea-axis {
+  width: 100%; height: 100px;
+  position: relative;
+}
+
+/* Simple PEYEA quadrant visual */
+.quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 90px;
+}
+
+.quad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.quad.active {
+  opacity: 1;
+  position: relative;
+}
+
+.quad.active::after {
+  content: '★';
+  position: absolute;
+  font-size: 28px;
+  color: #fff;
+  opacity: 0.9;
+}
+
+.s2-bottom {
+  padding: 0 60px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.insight-strip {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+  border-radius: 12px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.insight-strip-icon { font-size: 44px; flex-shrink: 0; }
+
+.insight-strip-text {
+  font-size: 22px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+}
+
+.insight-strip-text strong { color: #fff; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 3 — ECOSISTEMA
+══════════════════════════════════════════════════════════════════════ */
+#s3 {
+  background: linear-gradient(160deg, #060c1a 0%, #0f1f3d 50%, #0a1628 100%);
+}
+
+.s3-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 48px 60px;
+  position: relative;
+}
+
+.s3-top {
+  margin-bottom: 36px;
+}
+
+.s3-label {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--orange-lt);
+  margin-bottom: 10px;
+}
+
+.s3-title {
+  font-size: 54px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.s3-title em { font-style: normal; color: var(--orange-lt); }
+
+.s3-sub {
+  font-size: 24px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.s3-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  flex: 1;
+}
+
+.pillar-big {
+  border-radius: 20px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.pillar-big:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.pillar-big.agro {
+  background: linear-gradient(135deg, #0d2b1a 0%, #1a5c38 100%);
+  border: 1px solid rgba(46,204,113,0.2);
+}
+
+.pillar-big.vida {
+  background: linear-gradient(135deg, #2b0d0d 0%, #5c1a1a 100%);
+  border: 1px solid rgba(224,90,0,0.3);
+}
+
+.pillar-big-icon { font-size: 58px; margin-bottom: 16px; }
+
+.pillar-big-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.pillar-big-sub {
+  font-size: 22px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.pillar-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pf-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.pf-dot.green  { background: var(--green-lt); }
+.pf-dot.orange { background: var(--orange-lt); }
+
+.pf-text {
+  font-size: 21px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+
+.pillar-market {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 20px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.5px;
+}
+
+.pillar-market strong { color: rgba(255,255,255,0.75); }
+
+.s3-connector {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px; height: 48px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  z-index: 10;
+  box-shadow: 0 0 0 8px rgba(224,90,0,0.15), 0 0 0 16px rgba(224,90,0,0.05);
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseSlow {
+  0%,100% { box-shadow: 0 0 0 8px rgba(224,90,0,0.15), 0 0 0 16px rgba(224,90,0,0.05); }
+  50%      { box-shadow: 0 0 0 12px rgba(224,90,0,0.2),  0 0 0 24px rgba(224,90,0,0.08); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 4 — AGRO-SATELITAL
+══════════════════════════════════════════════════════════════════════ */
+#s4 {
+  background: #f7f9fc;
+}
+
+.product-header {
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.product-header.agro { background: linear-gradient(135deg, #0d2b1a, #1a5c38); }
+.product-header.vida { background: linear-gradient(135deg, #2b0d1a, #5c1a38); }
+
+.ph-icon { font-size: 54px; }
+
+.ph-info {}
+
+.ph-label {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+}
+
+.ph-name {
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.ph-name em { font-style: normal; color: var(--orange-lt); }
+
+.ph-tag {
+  margin-top: 4px;
+  font-size: 21px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+}
+
+.product-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 24px 60px;
+}
+
+.prod-col {}
+
+.section-mini-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8a9ab8;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-mini-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e0e8f0;
+}
+
+.value-prop-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e0e8f0;
+  box-shadow: 0 1px 6px rgba(27,58,107,0.05);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.value-prop-item:hover {
+  transform: translateX(4px);
+  border-color: var(--orange);
+}
+
+.vpi-icon { font-size: 34px; flex-shrink: 0; margin-top: 2px; }
+
+.vpi-text {}
+
+.vpi-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.vpi-desc {
+  font-size: 21px;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+
+/* TAM SAM SOM */
+.tam-wrap {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tam-item {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e0e8f0;
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow: 0 1px 6px rgba(27,58,107,0.05);
+}
+
+.tam-label {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a9ab8;
+  margin-bottom: 6px;
+}
+
+.tam-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.tam-value.orange { color: var(--orange); }
+.tam-value.green  { color: var(--green); }
+
+.tam-desc {
+  font-size: 18px;
+  color: #8a9ab8;
+  line-height: 1.3;
+}
+
+/* BCG Badge */
+.bcg-badge {
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+
+.bcg-icon { font-size: 44px; }
+.bcg-text {}
+.bcg-name { font-size: 22px; font-weight: 700; margin-bottom: 3px; }
+.bcg-desc { font-size: 20px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 5 — VIDA HÍBRIDO
+══════════════════════════════════════════════════════════════════════ */
+#s5 {
+  background: #f7f9fc;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 6 — SCAMPER
+══════════════════════════════════════════════════════════════════════ */
+#s6 {
+  background: linear-gradient(160deg, #060c1a 0%, #0f1f3d 60%, #0a1628 100%);
+}
+
+.s6-content {
+  height: 100%;
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.s6-header {
+  margin-bottom: 28px;
+}
+
+.s6-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.s6-title em { font-style: normal; color: var(--orange-lt); }
+
+.s6-sub {
+  font-size: 22px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.scamper-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+
+.sc-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.sc-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+
+.sc-item.s-color::before  { background: #e74c3c; }
+.sc-item.c-color::before  { background: #e67e22; }
+.sc-item.a-color::before  { background: #f1c40f; }
+.sc-item.m-color::before  { background: #2ecc71; }
+.sc-item.p-color::before  { background: #1abc9c; }
+.sc-item.e-color::before  { background: #3498db; }
+.sc-item.r-color::before  { background: #9b59b6; }
+
+.sc-item:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.sc-letter {
+  font-size: 44px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.sc-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sc-agro {
+  font-size: 18px;
+  color: rgba(46,204,113,0.8);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  background: rgba(46,204,113,0.07);
+  border-radius: 6px;
+  border-left: 2px solid rgba(46,204,113,0.4);
+}
+
+.sc-vida {
+  font-size: 18px;
+  color: rgba(224,90,0,0.9);
+  line-height: 1.4;
+  padding: 6px 8px;
+  background: rgba(224,90,0,0.07);
+  border-radius: 6px;
+  border-left: 2px solid rgba(224,90,0,0.4);
+}
+
+.sc-tag {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 7 — OKRs RESUMEN
+══════════════════════════════════════════════════════════════════════ */
+#s7 {
+  background: #f7f9fc;
+}
+
+.s7-header {
+  background: var(--blue);
+  padding: 24px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s7-body {
+  flex: 1;
+  padding: 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+.okr-summary-card {
+  background: #fff;
+  border: 1px solid #e0e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(27,58,107,0.07);
+}
+
+.osc-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.osc-header.blue   { background: var(--blue); }
+.osc-header.orange { background: var(--orange); }
+.osc-header.green  { background: var(--green); }
+
+.osc-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.3;
+  flex: 1;
+  padding-right: 10px;
+}
+
+.osc-pct {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.osc-body {
+  padding: 12px 16px;
+}
+
+.osc-kr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.osc-kr-bar-wrap {
+  flex: 1;
+}
+
+.osc-kr-label {
+  font-size: 18px;
+  color: var(--text-mid);
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.osc-kr-track {
+  height: 5px;
+  background: #e0e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.osc-kr-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.osc-kr-fill.verde    { background: var(--green); }
+.osc-kr-fill.amarillo { background: var(--gold); }
+.osc-kr-fill.rojo     { background: #e74c3c; }
+
+.osc-kr-pct {
+  font-size: 20px;
+  font-weight: 700;
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.osc-kr-pct.verde    { color: var(--green); }
+.osc-kr-pct.amarillo { color: var(--gold); }
+.osc-kr-pct.rojo     { color: #e74c3c; }
+
+.dashboard-cta {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--blue), var(--blue-mid));
+  border-radius: 14px;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(27,58,107,0.2);
+}
+
+.cta-left {}
+
+.cta-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.cta-desc {
+  font-size: 21px;
+  color: rgba(255,255,255,0.55);
+  font-style: italic;
+}
+
+.cta-stats {
+  display: flex;
+  gap: 28px;
+}
+
+.cta-stat {
+  text-align: center;
+}
+
+.cta-stat-val {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--orange-lt);
+  line-height: 1;
+}
+
+.cta-stat-lbl {
+  font-size: 18px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 3px;
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SLIDE 8 — CONCLUSIONES
+══════════════════════════════════════════════════════════════════════ */
+#s8 {
+  background: linear-gradient(160deg, #060c1a 0%, #0f1f3d 50%, #0a1628 100%);
+}
+
+.s8-content {
+  height: 100%;
+  padding: 44px 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.s8-header {
+  margin-bottom: 32px;
+}
+
+.s8-title {
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.s8-title em { font-style: normal; color: var(--orange-lt); }
+
+.s8-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 14px;
+  flex: 1;
+}
+
+.conclusion-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.conclusion-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(224,90,0,0.3);
+  transform: translateY(-3px);
+}
+
+.cc-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 23px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cc-body {}
+
+.cc-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.cc-text {
+  font-size: 20px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+.s8-closing {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(224,90,0,0.15), rgba(224,90,0,0.05));
+  border: 1px solid rgba(224,90,0,0.25);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.s8-closing-text {
+  font-size: 24px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.s8-closing-text strong { color: var(--orange-lt); font-style: normal; }
+
+.s8-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.s8-group {
+  font-size: 21px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.6;
+}
+
+.s8-logos {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.s8-logo-txt {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 1px;
+}
+
+/* ── SLIDE ANIMATION ─────────────────────────────────────────────── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide.active .animate {
+  animation: slideIn 0.6s ease both;
+}
+
+.slide.active .animate-2 { animation: slideIn 0.6s 0.1s ease both; }
+.slide.active .animate-3 { animation: slideIn 0.6s 0.2s ease both; }
+.slide.active .animate-4 { animation: slideIn 0.6s 0.3s ease both; }
+.slide.active .animate-5 { animation: slideIn 0.6s 0.4s ease both; }
+
+/* ── KEYBOARD HINT ───────────────────────────────────────────────── */
+.key-hint {
+  position: fixed;
+  top: 4px;
+  left: 24px;
+  background: rgba(10,15,30,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: 'Georgia', serif;
+  font-size: 8px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<div class="presentation">
+
+<!-- ── KEYBOARD HINT ── -->
+<div class="key-hint">← → FLECHAS · ESPACIO</div>
+
+<!-- ── PRESENTER TAG ── -->
+<div class="presenter-tag" id="presenterTag">Sección: <span id="presenterName">Portada</span></div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 1 — PORTADA
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide active" id="s1">
+  <div class="s1-grid"></div>
+  <div class="s1-orb1"></div>
+  <div class="s1-orb2"></div>
+
+  <div class="s1-content">
+    <div class="s1-eyebrow">Gerencia Estratégica · Etapa de Transferencia · Grupo 9</div>
+    <div class="s1-title">Ecosistema de<br><em>Resiliencia Integral</em></div>
+    <div class="s1-subtitle">Propuesta de modelo gerencial estratégico para Suramericana de Seguros</div>
+    <div class="s1-divider"></div>
+    <div class="s1-meta">
+      <div class="s1-meta-row">📍 <strong>Empresa:</strong> Suramericana de Seguros — Grupo SURA</div>
+      <div class="s1-meta-row">🎓 <strong>Institución:</strong> Fundación Universitaria Compensar</div>
+      <div class="s1-meta-row">📅 <strong>Período:</strong> Momento 1 | Primer Semestre | 2026</div>
+      <div class="s1-meta-row">👥 <strong>Grupo:</strong> W. Hernández · O. Lancheros · E. Peñaloza · L. Reyes · L. Suárez</div>
+    </div>
+  </div>
+
+  <div class="s1-badge">
+    <div class="s1-pillar">
+      <div class="s1-pillar-icon">🛰️</div>
+      <div class="s1-pillar-name">Seguro Agro-Satelital</div>
+      <div class="s1-pillar-desc">Paramétrico · Tecnología NASA/ESA · Pago en 72h</div>
+    </div>
+    <div class="s1-pillar">
+      <div class="s1-pillar-icon">❤️</div>
+      <div class="s1-pillar-name">Vida Híbrido Modular</div>
+      <div class="s1-pillar-desc">Inclusión financiera · Gig Economy · Telemedicina</div>
+    </div>
+    <div class="s1-pillar">
+      <div class="s1-pillar-icon">📊</div>
+      <div class="s1-pillar-name">Dashboard OKRs</div>
+      <div class="s1-pillar-desc">Corte Q3 · 62% cumplimiento · Semáforo activo</div>
+    </div>
+  </div>
+
+  <div class="s1-agenda">
+    <div class="agenda-item">
+      <div class="agenda-num">1</div>
+      <div class="agenda-txt">Contexto<br>Estratégico</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">2</div>
+      <div class="agenda-txt">Ecosistema<br>de Resiliencia</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">3</div>
+      <div class="agenda-txt">Seguro<br>Agro-Satelital</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">4</div>
+      <div class="agenda-txt">Vida<br>Híbrido</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">5</div>
+      <div class="agenda-txt">Modelo<br>SCAMPER</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">6</div>
+      <div class="agenda-txt">OKRs &<br>Dashboard</div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-num">7</div>
+      <div class="agenda-txt">Conclusiones</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 2 — CONTEXTO ESTRATÉGICO
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="s2-header animate">
+    <div>
+      <div class="slide-label">Diagnóstico Estratégico</div>
+      <div class="slide-heading">Suramericana de Seguros — <em>Estado Actual</em></div>
+    </div>
+    <div style="font-size:21px;color:rgba(255,255,255,0.4);font-style:italic;max-width:320px;text-align:right">Basado en 7 matrices estratégicas aplicadas en la Etapa de Contextualización — Grupo 9, 2026</div>
+  </div>
+
+  <div class="s2-body">
+    <div class="matrix-card blue animate-2">
+      <div class="mc-label">Capacidad Interna</div>
+      <div class="mc-name">Matriz MEFI</div>
+      <div class="mc-score blue">3.00</div>
+      <div class="mc-detail">Posición interna <strong>FUERTE</strong>. Referencia: 2.5<br>Fortalezas en analítica, portafolio y talento humano especializado.</div>
+      <span class="mc-badge blue">Posición Fuerte</span>
+      <div class="quad-grid" style="margin-top:14px">
+        <div class="quad" style="background:#e8f0fb;color:#2a5298;font-size:16px">CONSERVADORA</div>
+        <div class="quad" style="background:#d6e4f7;color:#1B3A6B;font-size:16px">AGRESIVA ★</div>
+        <div class="quad" style="background:#fdecea;color:#c0392b;font-size:16px">DEFENSIVA</div>
+        <div class="quad" style="background:#fff3ea;color:#E05A00;font-size:16px">COMPETITIVA</div>
+      </div>
+    </div>
+
+    <div class="matrix-card orange animate-3">
+      <div class="mc-label">Capacidad Externa</div>
+      <div class="mc-name">Matriz MEFE</div>
+      <div class="mc-score orange">2.69</div>
+      <div class="mc-detail">Respuesta <strong>FAVORABLE</strong> al entorno. Referencia: 2.5<br>Oportunidades en digitalización y demanda de prevención.</div>
+      <span class="mc-badge orange">Favorable al Entorno</span>
+      <div style="margin-top:14px;padding:12px;background:#fff3ea;border-radius:8px">
+        <div style="font-size:18px;color:#E05A00;font-weight:700;margin-bottom:6px">TOP OPORTUNIDADES</div>
+        <div style="font-size:20px;color:#4a5e7a;line-height:1.5">
+          ⭐ Demanda de prevención (0.48)<br>
+          ⭐ Envejecimiento poblacional (0.40)<br>
+          ⭐ Modelos predictivos (0.30)
+        </div>
+      </div>
+    </div>
+
+    <div class="matrix-card green animate-4">
+      <div class="mc-label">Postura Estratégica</div>
+      <div class="mc-name">Matriz PEYEA</div>
+      <div class="mc-score green">Agresivo</div>
+      <div class="mc-detail"><strong>X = +2.0 · Y = +1.0</strong><br>Fortaleza financiera (4.5) + Industria atractiva (4.25). Ventaja competitiva sólida.</div>
+      <span class="mc-badge green">Cuadrante Agresivo</span>
+      <div style="margin-top:14px;padding:12px;background:#e8f7ef;border-radius:8px">
+        <div style="font-size:18px;color:#1a7a4a;font-weight:700;margin-bottom:6px">ACCIONES RECOMENDADAS</div>
+        <div style="font-size:20px;color:#4a5e7a;line-height:1.5">
+          → Penetración de mercado<br>
+          → Desarrollo de productos disruptivos<br>
+          → Expansión a nuevos segmentos
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-bottom animate-5">
+    <div class="insight-strip">
+      <div class="insight-strip-icon">🎯</div>
+      <div class="insight-strip-text">
+        <strong>Decisión estratégica:</strong> La convergencia MEFI (3.0) + MEFE (2.69) + PEYEA (Agresivo) justifica lanzar productos disruptivos que conviertan las amenazas del entorno en oportunidades de mercado.
+      </div>
+    </div>
+    <div class="insight-strip" style="background:linear-gradient(135deg,#5c1a00,#8c3a00)">
+      <div class="insight-strip-icon">📊</div>
+      <div class="insight-strip-text">
+        <strong>~20.5% participación</strong> en el mercado asegurador colombiano (Superfinanciera, 2024). 22.000 colaboradores en LATAM. Incluida en el Dow Jones Sustainability Index.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 3 — ECOSISTEMA
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="s3-content">
+    <div class="s3-top animate">
+      <div class="s3-label">Propuesta Central · Etapa de Transferencia</div>
+      <div class="s3-title">El <em>Ecosistema de Resiliencia Integral</em></div>
+      <div class="s3-sub">Respuesta sistémica a la postura agresiva — protegiendo el activo productivo y la continuidad de ingresos simultáneamente</div>
+    </div>
+
+    <div class="s3-pillars animate-2" style="position:relative">
+      <div class="pillar-big agro">
+        <div class="pillar-big-icon">🛰️</div>
+        <div class="pillar-big-name">Seguro Agro-Satelital<br>Paramétrico</div>
+        <div class="pillar-big-sub">SURA Agro-Inteligente · Pilar 1</div>
+        <div class="pillar-feature">
+          <div class="pf-dot green"></div>
+          <div class="pf-text">Indemnización automática en &lt;72h sin peritos, basada en índices NDVI/NDWI de NASA y ESA</div>
+        </div>
+        <div class="pillar-feature">
+          <div class="pf-dot green"></div>
+          <div class="pf-text">Alertas satelitales preventivas sobre estado de biomasa y humedad del cultivo</div>
+        </div>
+        <div class="pillar-feature">
+          <div class="pf-dot green"></div>
+          <div class="pf-text">Elimina subjetividad: el satélite es prueba objetiva e irrefutable del siniestro</div>
+        </div>
+        <div class="pillar-market">
+          <strong>TAM:</strong> 40M ha · <strong>SAM:</strong> 5M ha · <strong>SOM:</strong> 100.000 ha (Año 1)
+        </div>
+      </div>
+
+      <div class="s3-connector">🔗</div>
+
+      <div class="pillar-big vida">
+        <div class="pillar-big-icon">❤️</div>
+        <div class="pillar-big-name">Ecosistema de Vida<br>Híbrido y Modular</div>
+        <div class="pillar-big-sub">SURA Vida-Inclusiva · Pilar 2</div>
+        <div class="pillar-feature">
+          <div class="pf-dot orange"></div>
+          <div class="pf-text">Primas proporcionales al ingreso real: se activan/desactivan coberturas según flujo de caja</div>
+        </div>
+        <div class="pillar-feature">
+          <div class="pf-dot orange"></div>
+          <div class="pf-text">Beneficios en vida: telemedicina, psicología y alertas preventivas desde el día 1</div>
+        </div>
+        <div class="pillar-feature">
+          <div class="pf-dot orange"></div>
+          <div class="pf-text">Diseñado para los 13M de trabajadores informales e independientes de Colombia</div>
+        </div>
+        <div class="pillar-market">
+          <strong>TAM:</strong> 22M personas · <strong>SAM:</strong> 13M informales · <strong>SOM:</strong> 150.000 (Año 1)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 4 — AGRO-SATELITAL
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="product-header agro animate">
+    <div class="ph-icon">🛰️</div>
+    <div class="ph-info">
+      <div class="ph-label">Portafolio 1 · Océano Azul</div>
+      <div class="ph-name">Seguro Agro-Satelital <em>Paramétrico</em></div>
+      <div class="ph-tag">SURA Agro-Inteligente · Unidad de Resiliencia Agro-Digital · Inversión: $4.700M COP</div>
+    </div>
+  </div>
+
+  <div class="product-body">
+    <div class="prod-col animate-2">
+      <div class="section-mini-title">Propuesta de Valor</div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">⚡</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Agilidad Extrema</div>
+          <div class="vpi-desc">Indemnización automática en menos de 72 horas. Sin peritos. Sin trámites. El satélite activa el pago.</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🛰️</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Objetividad Satelital</div>
+          <div class="vpi-desc">Datos NDVI/NDWI de NASA (Landsat), ESA (Sentinel) y PlanetLabs. Prueba irrefutable. Cero disputas.</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🌱</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Sostenibilidad Financiera</div>
+          <div class="vpi-desc">Protege el capital de trabajo del agricultor frente a sequías e inundaciones. Liquidez para volver a sembrar.</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">📡</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Servicio Preventivo</div>
+          <div class="vpi-desc">Alertas SMS/Push sobre estado de biomasa y humedad del cultivo. El agricultor gestiona mejor su finca.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-col animate-3">
+      <div class="section-mini-title">Mercado Objetivo (TAM · SAM · SOM)</div>
+      <div class="tam-wrap">
+        <div class="tam-item">
+          <div class="tam-label">TAM</div>
+          <div class="tam-value">40M</div>
+          <div class="tam-desc">Hectáreas con potencial agropecuario en Colombia</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SAM</div>
+          <div class="tam-value orange">5M</div>
+          <div class="tam-desc">Ha cultivadas vinculadas a créditos agropecuarios</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SOM</div>
+          <div class="tam-value green">100K</div>
+          <div class="tam-desc">Meta año 1: café, banano y cereales con conectividad</div>
+        </div>
+      </div>
+
+      <div class="section-mini-title">Ventaja Competitiva — Curva de Valor</div>
+      <div style="background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:14px;margin-bottom:14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#e74c3c;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">❌ Eliminamos</div>
+            <div style="font-size:20px;color:#4a5e7a;line-height:1.6">• Peritaje físico<br>• Subjetividad en liquidación<br>• Burocracia de reclamación</div>
+          </div>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:#27ae60;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">✅ Creamos</div>
+            <div style="font-size:20px;color:#4a5e7a;line-height:1.6">• Pago en &lt;72h<br>• Gestión agronómica satelital<br>• Prevención activa</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bcg-badge">
+        <div class="bcg-icon">❓</div>
+        <div class="bcg-text">
+          <div class="bcg-name">BCG: Producto Interrogante → Estrella proyectada 2028</div>
+          <div class="bcg-desc">Alto crecimiento del mercado agroclimático · Inversión para escalar con flujo de Productos Vaca</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 5 — VIDA HÍBRIDO
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="product-header vida animate">
+    <div class="ph-icon">❤️</div>
+    <div class="ph-info">
+      <div class="ph-label">Portafolio 2 · Inclusión Financiera</div>
+      <div class="ph-name">Ecosistema de Vida <em>Híbrido y Modular</em></div>
+      <div class="ph-tag">SURA Vida-Inclusiva · Unidad de Inclusión y Bienestar · Inversión: $4.300M COP</div>
+    </div>
+  </div>
+
+  <div class="product-body">
+    <div class="prod-col animate-2">
+      <div class="section-mini-title">Propuesta de Valor</div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🔧</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Flexibilidad Total</div>
+          <div class="vpi-desc">Pagos proporcionales al ingreso real. Coberturas activables/desactivables. Nunca más "pago aunque no pueda".</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🏥</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Beneficios en Vida</div>
+          <div class="vpi-desc">Telemedicina + psicología + alertas preventivas desde el día 1. El cliente siente el valor hoy, no ante la muerte.</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🛡️</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Protección Integral</div>
+          <div class="vpi-desc">No solo protege a la persona. Protege la continuidad del proyecto productivo o profesional.</div>
+        </div>
+      </div>
+      <div class="value-prop-item">
+        <div class="vpi-icon">🌐</div>
+        <div class="vpi-text">
+          <div class="vpi-name">Inclusión Financiera</div>
+          <div class="vpi-desc">Diseñado para los 13M de trabajadores informales: riders, freelancers, nómadas digitales y productores rurales.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-col animate-3">
+      <div class="section-mini-title">Segmentos Objetivo</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+        <div style="background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:38px">👨‍🌾</div>
+          <div>
+            <div style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:2px">Productor Rural</div>
+            <div style="font-size:20px;color:var(--text-mid)">Ingresos estacionales · Alta vulnerabilidad ante eventos de salud · Canal cooperativas</div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e0e8f0;border-radius:10px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="font-size:38px">💻</div>
+          <div>
+            <div style="font-size:22px;font-weight:700;color:var(--text);margin-bottom:2px">Freelancers & Nómadas Digitales</div>
+            <div style="font-size:20px;color:var(--text-mid)">Sin seguridad social estable · Alta adopción tecnológica · Canal apps (Rappi, Workana)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-mini-title">Mercado Objetivo (TAM · SAM · SOM)</div>
+      <div class="tam-wrap">
+        <div class="tam-item">
+          <div class="tam-label">TAM</div>
+          <div class="tam-value">22M</div>
+          <div class="tam-desc">PEA total en Colombia</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SAM</div>
+          <div class="tam-value orange">13M</div>
+          <div class="tam-desc">Trabajadores informales e independientes</div>
+        </div>
+        <div class="tam-item">
+          <div class="tam-label">SOM</div>
+          <div class="tam-value green">150K</div>
+          <div class="tam-desc">Meta año 1 via apps y cooperativas agrarias</div>
+        </div>
+      </div>
+
+      <div class="bcg-badge" style="background:linear-gradient(135deg,#5c1a00,#8c3a00)">
+        <div class="bcg-icon">❓</div>
+        <div class="bcg-text">
+          <div class="bcg-name">BCG: Producto Interrogante → Estrella proyectada 2028</div>
+          <div class="bcg-desc">Gig Economy crece a doble dígito · Cross-selling con Agro-Satelital · Up-selling a pólizas robustas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 6 — SCAMPER
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="s6-content">
+    <div class="s6-header animate">
+      <div class="s3-label">Modelo Gerencial · Innovación Estratégica</div>
+      <div class="s6-title">Método <em>SCAMPER</em> aplicado al Portafolio Dual</div>
+      <div class="s6-sub">7 operaciones mentales que transformaron el seguro tradicional en un Ecosistema de Resiliencia · Modelo híbrido: SCAMPER + Planeación por Escenarios + Liderazgo Colaborativo</div>
+    </div>
+
+    <div class="scamper-grid animate-2">
+      <div class="sc-item s-color">
+        <div class="sc-letter">S</div>
+        <div class="sc-name">Sustituir</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Perito físico → Datos satelitales objetivos (NDVI, NDWI)</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Primas fijas → Pagos proporcionales al ingreso real</div>
+      </div>
+
+      <div class="sc-item c-color">
+        <div class="sc-letter">C</div>
+        <div class="sc-name">Combinar</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Seguro + alertas preventivas satelitales como valor agregado</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Seguro de vida + telemedicina + psicología en un solo ecosistema</div>
+      </div>
+
+      <div class="sc-item a-color">
+        <div class="sc-letter">A</div>
+        <div class="sc-name">Adaptar</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Tecnología satelital industrial → pequeño productor rural</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Seguros corporativos → trabajador independiente y nómada digital</div>
+      </div>
+
+      <div class="sc-item m-color">
+        <div class="sc-letter">M</div>
+        <div class="sc-name">Modificar</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Reclamación: de meses → &lt;72h con smart contracts satelitales</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Seguro estático → modular: coberturas activables y desactivables</div>
+      </div>
+
+      <div class="sc-item p-color">
+        <div class="sc-letter">P</div>
+        <div class="sc-name">Proponer<br>otros usos</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Datos NDVI → herramienta de gestión agronómica permanente</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Plataforma preventiva → puerta de entrada (up-selling) a pólizas robustas</div>
+      </div>
+
+      <div class="sc-item e-color">
+        <div class="sc-letter">E</div>
+        <div class="sc-name">Eliminar</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">Peritaje físico + subjetividad + burocracia de reclamación</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Ingreso fijo como requisito + exámenes presenciales + contratos rígidos</div>
+      </div>
+
+      <div class="sc-item r-color">
+        <div class="sc-letter">R</div>
+        <div class="sc-name">Reorganizar</div>
+        <div class="sc-tag">🛰️ Agro</div>
+        <div class="sc-agro">De reactivo (pago post-siniestro) → proactivo (alerta y prevención pre-siniestro)</div>
+        <div class="sc-tag" style="margin-top:6px">❤️ Vida</div>
+        <div class="sc-vida">Valor centrado en la muerte → valor centrado en la vida activa del cliente</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 7 — OKRs RESUMEN
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="s7-header animate">
+    <div>
+      <div class="slide-label">Medición Estratégica · Corte Q3 Año 1</div>
+      <div class="slide-heading">OKRs & Dashboard — <em>Resultados Q3 · Sep 2026</em></div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:38px;font-weight:700;color:var(--orange-lt)">62%</div>
+      <div style="font-size:20px;color:rgba(255,255,255,0.4)">Cumplimiento global</div>
+    </div>
+  </div>
+
+  <div class="s7-body">
+    <!-- OKR C1 -->
+    <div class="okr-summary-card animate-2">
+      <div class="osc-header blue">
+        <div class="osc-title">OKR-C1: Conquistar Océanos Azules en segmentos desatendidos</div>
+        <div class="osc-pct">68%</div>
+      </div>
+      <div class="osc-body">
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR1.1 — Nuevos asegurados (82.000 / meta 50.000)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill verde" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct verde">✓</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR1.2 — Hectáreas satelitales (148.000 / meta 100.000)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill verde" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct verde">✓</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR1.3 — Revenue nuevos productos (1.8% / meta 3%)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill amarillo" style="width:60%"></div></div>
+          </div>
+          <div class="osc-kr-pct amarillo">60%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OKR C2 -->
+    <div class="okr-summary-card animate-3">
+      <div class="osc-header orange">
+        <div class="osc-title">OKR-C2: Liderar la transformación digital del sector</div>
+        <div class="osc-pct">71%</div>
+      </div>
+      <div class="osc-body">
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR2.1 — Pagos automáticos (52% / meta 60%)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill amarillo" style="width:87%"></div></div>
+          </div>
+          <div class="osc-kr-pct amarillo">87%</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR2.2 — Tiempo indemnización (2.1 días / meta &lt;5d)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill verde" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct verde">✓</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR2.3 — NPS nuevos segmentos (58 / meta &gt;50)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill verde" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct verde">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OKR C3 -->
+    <div class="okr-summary-card animate-4">
+      <div class="osc-header green">
+        <div class="osc-title">OKR-C3: Garantizar la sostenibilidad financiera</div>
+        <div class="osc-pct">47%</div>
+      </div>
+      <div class="osc-body">
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR3.1 — Siniestralidad (71% / meta &lt;65%) ⚠</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill rojo" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct rojo">⚠</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR3.2 — ROI (-12% / meta: punto de equilibrio)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill amarillo" style="width:65%"></div></div>
+          </div>
+          <div class="osc-kr-pct amarillo">65%</div>
+        </div>
+        <div class="osc-kr">
+          <div class="osc-kr-bar-wrap">
+            <div class="osc-kr-label">KR3.3 — Retención de clientes (76% / meta &gt;70%)</div>
+            <div class="osc-kr-track"><div class="osc-kr-fill verde" style="width:100%"></div></div>
+          </div>
+          <div class="osc-kr-pct verde">✓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA DASHBOARD -->
+    <div class="dashboard-cta animate-5">
+      <div class="cta-left">
+        <div class="cta-title">📊 Dashboard Interactivo de OKRs — Q3 Año 1</div>
+        <div class="cta-desc">5 paneles: Visión General · Agro-Satelital · Vida Híbrido · KPIs Operativos · Inversión & ROI · Abre Dashboard_OKRs_SURA_Grupo9.html</div>
+      </div>
+      <div class="cta-stats">
+        <div class="cta-stat">
+          <div class="cta-stat-val">5 ✅</div>
+          <div class="cta-stat-lbl">KPIs en meta</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">2 ⚠️</div>
+          <div class="cta-stat-lbl">En vigilancia</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">1 🔴</div>
+          <div class="cta-stat-lbl">En alerta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SLIDE 8 — CONCLUSIONES
+══════════════════════════════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <div class="s8-content">
+    <div class="s8-header animate">
+      <div class="s3-label">Cierre · Reflexión Estratégica</div>
+      <div class="s8-title">Conclusiones <em>Integradoras</em></div>
+    </div>
+
+    <div class="s8-grid">
+      <div class="conclusion-card animate-2">
+        <div class="cc-num">1</div>
+        <div class="cc-body">
+          <div class="cc-title">Sinergia de Portafolio y Coherencia Estratégica</div>
+          <div class="cc-text">La integración del Seguro Agro-Satelital y el Ecosistema de Vida Modular responde sistémicamente a la Postura Agresiva (PEYEA), protegiendo simultáneamente el activo productivo y la continuidad de ingresos.</div>
+        </div>
+      </div>
+
+      <div class="conclusion-card animate-3">
+        <div class="cc-num">2</div>
+        <div class="cc-body">
+          <div class="cc-title">La Ciencia de Datos como Ventaja Competitiva</div>
+          <div class="cc-text">La analítica predictiva y los sensores remotos (NDVI) permiten transitar de la "indemnización por pérdida" a la "gestión preventiva del riesgo", reduciendo la siniestralidad y automatizando procesos.</div>
+        </div>
+      </div>
+
+      <div class="conclusion-card animate-4">
+        <div class="cc-num">3</div>
+        <div class="cc-body">
+          <div class="cc-title">Inclusión Financiera y Océanos Azules</div>
+          <div class="cc-text">El enfoque en poblaciones excluidas crea un nuevo espacio de mercado. La modularidad elimina las barreras de entrada financieras, alineando la propuesta con los objetivos de sostenibilidad a largo plazo.</div>
+        </div>
+      </div>
+
+      <div class="conclusion-card animate-4">
+        <div class="cc-num">4</div>
+        <div class="cc-body">
+          <div class="cc-title">Viabilidad Estratégica y Rol BCG</div>
+          <div class="cc-text">Clasificados como Productos Interrogantes con proyección de Estrella en 2028. La inversión de $9.000M COP está financiada por el flujo de los Productos Vaca de SURA, con punto de equilibrio en Q1 2027.</div>
+        </div>
+      </div>
+
+      <div class="s8-closing animate-5">
+        <div style="font-size:32px">💡</div>
+        <div class="s8-closing-text">
+          <strong>Respuesta a la pregunta orientadora:</strong> Sí. Al combinar analítica de datos, tecnología satelital y modularidad financiera, SURA deja de vender "pólizas" y empieza a vender <strong>"Resiliencia"</strong>. El modelo gerencial híbrido SCAMPER + Planeación por Escenarios + Liderazgo Colaborativo demuestra que la innovación no es un evento aislado, sino un sistema de gestión continua.
+        </div>
+      </div>
+    </div>
+
+    <div class="s8-footer-row animate-5">
+      <div class="s8-group">
+        Grupo 9 · Gerencia Estratégica · Ciencia de Datos<br>
+        W. Hernández · O. Lancheros · E. Peñaloza · L. Reyes · L. Suárez<br>
+        Fundación Universitaria Compensar · Marzo 2026
+      </div>
+      <div class="s8-logos">
+        <div class="s8-logo-txt">UCOMPENSAR</div>
+        <div style="width:1px;height:30px;background:rgba(255,255,255,0.1)"></div>
+        <div class="s8-logo-txt">GRUPO 9</div>
+        <div style="width:1px;height:30px;background:rgba(255,255,255,0.1)"></div>
+        <div class="s8-logo-txt">SURA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAVIGATION BAR ── -->
+<div class="nav-bar">
+  <button class="nav-btn" onclick="prevSlide()" title="Anterior (←)">←</button>
+  <div class="slide-dots" id="dots"></div>
+  <div class="slide-counter" id="counter">1 / 8</div>
+  <button class="nav-btn" onclick="nextSlide()" title="Siguiente (→)">→</button>
+</div>
+
+</div><!-- /presentation -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+const dotsContainer = document.getElementById('dots');
+const presenterName = document.getElementById('presenterName');
+
+const sections = [
+  'Portada & Agenda',
+  'Contexto Estratégico',
+  'Ecosistema de Resiliencia',
+  'Seguro Agro-Satelital',
+  'Vida Híbrido Modular',
+  'Modelo SCAMPER',
+  'OKRs & Dashboard',
+  'Conclusiones'
+];
+
+let current = 0;
+
+// Build dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dotsContainer.children[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dotsContainer.children[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+  presenterName.textContent = sections[current];
+}
+
+function nextSlide() { goTo(current + 1); }
+function prevSlide() { goTo(current - 1); }
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+  if (e.key === 'ArrowUp' || e.key === 'Home') { e.preventDefault(); goTo(0); }
+  if (e.key === 'ArrowDown' || e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+});
+
+// Touch/swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+});
+</script>
+</body>
+</html>
